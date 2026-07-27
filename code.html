@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ML.ARCHITECT | Decoding Complexity</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-high": "#e7e8e9",
+                    "surface-container-highest": "#e1e3e4",
+                    "surface-container": "#edeeef",
+                    "on-surface-variant": "#494551",
+                    "error-container": "#ffdad6",
+                    "primary-fixed": "#e9ddff",
+                    "error": "#ba1a1a",
+                    "on-primary-container": "#e0d2ff",
+                    "on-primary-fixed": "#22005d",
+                    "tertiary-fixed-dim": "#cdc1e2",
+                    "secondary": "#5f5e5e",
+                    "secondary-container": "#e2dfde",
+                    "secondary-fixed-dim": "#c8c6c5",
+                    "on-tertiary-fixed-variant": "#4b425d",
+                    "on-primary-fixed-variant": "#4f378a",
+                    "tertiary-fixed": "#eaddff",
+                    "on-secondary-container": "#636262",
+                    "outline": "#7a7582",
+                    "inverse-primary": "#cfbcff",
+                    "surface": "#f8f9fa",
+                    "on-tertiary-fixed": "#1f1730",
+                    "surface-bright": "#f8f9fa",
+                    "surface-tint": "#6750a4",
+                    "on-tertiary-container": "#e0d3f5",
+                    "on-secondary": "#ffffff",
+                    "on-error-container": "#93000a",
+                    "on-secondary-fixed": "#1b1c1c",
+                    "primary-fixed-dim": "#cfbcff",
+                    "on-primary": "#ffffff",
+                    "surface-container-low": "#f3f4f5",
+                    "inverse-surface": "#2e3132",
+                    "on-error": "#ffffff",
+                    "tertiary-container": "#635a76",
+                    "primary": "#4f378a",
+                    "secondary-fixed": "#e5e2e1",
+                    "background": "#f8f9fa",
+                    "on-surface": "#191c1d",
+                    "inverse-on-surface": "#f0f1f2",
+                    "outline-variant": "#cbc4d2",
+                    "on-background": "#191c1d",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-variant": "#e1e3e4",
+                    "surface-dim": "#d9dadb",
+                    "primary-container": "#6750a4",
+                    "on-secondary-fixed-variant": "#474746",
+                    "tertiary": "#4b425d",
+                    "on-tertiary": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "gutter": "24px",
+                    "container-padding-mobile": "16px",
+                    "container-padding-desktop": "32px",
+                    "unit": "4px",
+                    "section-gap": "64px"
+            },
+            "fontFamily": {
+                    "display-lg": ["Geist"],
+                    "label-sm": ["JetBrains Mono"],
+                    "display-lg-mobile": ["Geist"],
+                    "body-md": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "headline-md": ["Geist"]
+            },
+            "fontSize": {
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "display-lg-mobile": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0", "fontWeight": "400"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "letterSpacing": "0", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #f8f9fa;
+            color: #191c1d;
+            scroll-behavior: smooth;
+        }
+        .data-grid {
+            background-image: radial-gradient(rgba(103, 80, 164, 0.05) 1px, transparent 1px);
+            background-size: 32px 32px;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        .cobalt-glow {
+            box-shadow: 0px 4px 20px rgba(103, 80, 164, 0.15);
+        }
+        .line-glow {
+            background: linear-gradient(90deg, transparent, #6750a4, transparent);
+            height: 1px;
+            width: 100%;
+        }
+    </style>
+</head>
+<body class="font-body-md text-body-md overflow-x-hidden data-grid">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full bg-surface/80 backdrop-blur-xl border-b border-outline-variant/30 z-50">
+<div class="flex justify-between items-center h-20 px-container-padding-desktop max-w-[1280px] mx-auto transition-all duration-300 ease-in-out">
+<div class="font-headline-md text-headline-md font-bold tracking-tighter text-on-surface">ML.ARCHITECT</div>
+<div class="hidden md:flex items-center gap-8">
+<a class="text-on-surface-variant hover:text-primary transition-colors font-body-md text-body-md" href="#about">About</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-body-md text-body-md" href="#projects">Projects</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-body-md text-body-md" href="#contact">Contact</a>
+<button class="bg-primary text-on-primary px-6 py-2 rounded-full font-label-sm text-label-sm hover:opacity-90 transition-all cobalt-glow">Resume</button>
+</div>
+<!-- Mobile Menu Toggle -->
+<div class="md:hidden">
+<span class="material-symbols-outlined text-primary">menu</span>
+</div>
+</div>
+</nav>
+<!-- Hero Section -->
+<section class="relative pt-40 pb-32 px-container-padding-mobile md:px-container-padding-desktop max-w-[1280px] mx-auto min-h-[70vh] flex flex-col justify-center">
+<div class="max-w-4xl">
+<div class="inline-flex items-center gap-2 mb-6 px-3 py-1 rounded-full border border-primary/20 bg-primary/5">
+<span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+<span class="font-label-sm text-label-sm text-primary tracking-widest uppercase">Available for Q3 Projects</span>
+</div>
+<h1 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-on-surface mb-8">
+                Decoding Complexity,<br/>
+<span class="text-primary">Architecting Intelligence</span>
+</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mb-12">
+                3rd Year Student &amp; ML Developer specialized in Predictive Modeling &amp; Real-Time Alert Engines. Bridging the gap between raw data and actionable enterprise intelligence.
+            </p>
+<div class="flex flex-wrap gap-4">
+<a class="px-8 py-4 bg-primary text-on-primary rounded-lg font-bold text-[12px] tracking-widest hover:brightness-110 transition-all cobalt-glow uppercase" href="#projects">VIEW PROJECTS</a>
+<a class="px-8 py-4 border border-outline hover:bg-surface-container-low rounded-lg font-bold text-[12px] tracking-widest transition-all uppercase" href="#contact">GET IN TOUCH</a>
+</div>
+</div>
+</section>
+<!-- About Section -->
+<section class="py-section-gap px-container-padding-mobile md:px-container-padding-desktop max-w-[1280px] mx-auto" id="about">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-12 items-center">
+<div class="md:col-span-5 relative">
+<div class="aspect-square bg-surface-container-high rounded-2xl overflow-hidden shadow-xl">
+<img alt="Professional portrait" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAamtlNzplJUTB5mUSLUU6bLL_6hfHTpLc4hM_AYooaZgHiP8ml7O75XS6EnrOfJKM0UQZSFnu1l8LgMttfMTjS78ESbUT0mu3WbByBG1DXrv-wMED7hl6ifqLLTRw8QlLh6gqpZzRtYCeQMrYh5XB-orW086DYYAiKzNFMWAXjQTWIgXCjSCJ349dSt8zvwtayTQmjhHMi9TdQmuOo6c4pqMzsVk0laPNHTyKiCMhL_5tNcy6hWk-iQp0gjfRlu5hrS5Mqc8CqZKdm"/>
+</div>
+<div class="absolute -bottom-6 -right-6 glass-card p-6 rounded-xl hidden md:block shadow-lg">
+<div class="font-label-sm text-label-sm text-primary mb-2">TECHNICAL STACK</div>
+<div class="flex flex-wrap gap-2 max-w-[200px]">
+<span class="bg-surface-container-highest px-2 py-1 rounded text-[10px] font-bold">PYTORCH</span>
+<span class="bg-surface-container-highest px-2 py-1 rounded text-[10px] font-bold">SCIKIT-LEARN</span>
+<span class="bg-surface-container-highest px-2 py-1 rounded text-[10px] font-bold">TENSORFLOW</span>
+<span class="bg-surface-container-highest px-2 py-1 rounded text-[10px] font-bold">KAFKA</span>
+</div>
+</div>
+</div>
+<div class="md:col-span-7">
+<h2 class="font-headline-md text-headline-md text-on-surface mb-6">Systemic Problem Solving</h2>
+<div class="space-y-6 text-on-surface-variant font-body-lg text-body-lg">
+<p>
+                        As a 3rd-year undergraduate with a dedicated focus on Machine Learning, I approach development through the lens of deep tech precision. My work centers on building scalable predictive models that don't just process data—they anticipate outcomes.
+                    </p>
+<p>
+                        I specialize in real-time alert engines, where millisecond latency and high-confidence heuristics are the standard. My philosophy is rooted in the belief that the most complex problems require the most elegant, mathematically sound architectures.
+                    </p>
+<div class="pt-8 grid grid-cols-2 gap-8 border-t border-outline-variant">
+<div>
+<div class="text-[48px] font-bold text-primary leading-tight">03</div>
+<div class="font-bold text-[12px] uppercase tracking-tighter text-on-surface-variant">Years Research</div>
+</div>
+<div>
+<div class="text-[48px] font-bold text-primary leading-tight">12+</div>
+<div class="font-bold text-[12px] uppercase tracking-tighter text-on-surface-variant">Deployments</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Projects Section -->
+<section class="py-section-gap bg-surface-container-low" id="projects">
+<div class="px-container-padding-mobile md:px-container-padding-desktop max-w-[1280px] mx-auto">
+<div class="flex justify-between items-end mb-16">
+<div>
+<span class="font-label-sm text-label-sm text-primary mb-2 block uppercase tracking-widest">Selected Works</span>
+<h2 class="font-headline-md text-headline-md text-on-surface">Technical Deployments</h2>
+</div>
+<div class="hidden md:block line-glow max-w-[400px]"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<!-- RockfallAI Card -->
+<div class="group glass-card rounded-2xl overflow-hidden hover:border-primary/50 transition-all duration-500 hover:-translate-y-2 shadow-sm hover:shadow-xl">
+<div class="h-64 relative overflow-hidden">
+<img alt="RockfallAI Visualization" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBwNa0oeOhqdtxtDqDrf7uw_TqxVnvvuS8Yip2r111AqKjG7jSifOcc91Zs0LtF3nwGM_NpwCtn9EHH_exCupOLhwFM1HNeM-XTbbDxhZatX6UqhTkCzxqdU5nu7bgvHoRn-TKvD1CJSunTxr4rO2ZOy3_Zsh3e_kQYGXenPZ1CPZvBKwi0pu6gG-JVj4vzRoVxQsXA03WgClN0XTgpFk4QPFZM4d-VKrAX8ZSNLastEvN6eVmW7hAMKDrZdpbr3kYtQ03gwVXboeSl"/>
+<div class="absolute top-4 right-4 flex gap-2">
+<span class="bg-emerald-100 text-emerald-700 px-3 py-1 rounded-full text-[10px] font-bold border border-emerald-200 uppercase">LIVE</span>
+<span class="bg-white/80 backdrop-blur px-3 py-1 rounded-full text-[10px] font-bold border border-black/5 uppercase">RISK: LOW</span>
+</div>
+</div>
+<div class="p-8">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-2">RockfallAI</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-8 h-12">Computer vision and seismic sensor fusion for predictive landslide detection in mining environments.</p>
+<div class="flex justify-between items-center">
+<div class="flex gap-4">
+<span class="material-symbols-outlined text-primary/60">terminal</span>
+<span class="material-symbols-outlined text-primary/60">query_stats</span>
+</div>
+<a class="text-primary hover:text-on-surface font-bold text-[12px] tracking-widest flex items-center gap-2 group/link uppercase"  href="code1.html">
+                                VIEW DETAILS 
+                                <span class="material-symbols-outlined group-hover/link:translate-x-1 transition-transform">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+<!-- AgriFlow Card -->
+<div class="group glass-card rounded-2xl overflow-hidden hover:border-primary/50 transition-all duration-500 hover:-translate-y-2 shadow-sm hover:shadow-xl">
+<div class="h-64 relative overflow-hidden">
+<img alt="AgriFlow Visualization" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAlaNgPIe_8WN_UtoBIyW194oVZCOl2BhhRLwbjTJBLME3wMoYlht4DE_G1Ye2tV5MzWSqiGaCIK7yOj5NJl8ZyZmgMVOoHQ5USkq9ulYvBGtCicCqcClxi1V13XLlGwA1n-WoVAqNXqZgQnr9fz9nEV7LUQzG2bwy7TEeAqTOG9nU8n6fkRkX5aVt0uJaIHVQzFUnq5zALqzOw7zVBrZWdZq2P2WLYAOFjdxCKM-e61d5jdLWzP_8waVIdU7GT0LS7-FmE2S8emlYR"/>
+<div class="absolute top-4 right-4 flex gap-2">
+<span class="bg-amber-100 text-amber-700 px-3 py-1 rounded-full text-[10px] font-bold border border-amber-200 uppercase">RESEARCH</span>
+<span class="bg-white/80 backdrop-blur px-3 py-1 rounded-full text-[10px] font-bold border border-black/5 uppercase">RISK: MED</span>
+</div>
+</div>
+<div class="p-8">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-2">AgriFlow</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-8 h-12">Recurrent Neural Networks for predictive irrigation scheduling based on micro-climate telemetry.</p>
+<div class="flex justify-between items-center">
+<div class="flex gap-4">
+<span class="material-symbols-outlined text-primary/60">cloud_sync</span>
+<span class="material-symbols-outlined text-primary/60">memory</span>
+</div>
+<a class="text-primary hover:text-on-surface font-bold text-[12px] tracking-widest flex items-center gap-2 group/link uppercase" href="code3.html">
+                                VIEW DETAILS 
+                                <span class="material-symbols-outlined group-hover/link:translate-x-1 transition-transform">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Contact Section -->
+<section class="py-section-gap px-container-padding-mobile md:px-container-padding-desktop max-w-[1280px] mx-auto" id="contact">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-20">
+<div>
+<h2 class="font-display-lg-mobile md:font-headline-md text-display-lg-mobile md:text-headline-md text-on-surface mb-8">Initiate Collaboration</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-12">
+                    I am currently open to consulting roles, research collaborations, and deep tech internship opportunities. Reach out to discuss how high-fidelity modeling can solve your architectural challenges.
+                </p>
+<div class="space-y-6">
+<div class="flex items-center gap-6 group">
+<div class="w-12 h-12 bg-surface-container rounded-lg flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-on-primary transition-all border border-outline-variant">
+<a class="material-symbols-outlined">mail</a>
+</div>
+<div>
+<div class="font-label-sm text-label-sm text-on-surface-variant uppercase">Email</div>
+<div class="text-on-surface font-bold">cyanm002@gmail.com</div>
+</div>
+</div>
+<div class="flex items-center gap-6 group">
+<div class="w-12 h-12 bg-surface-container rounded-lg flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-on-primary transition-all border border-outline-variant">
+<a class="material-symbols-outlined" href="https://www.linkedin.com/in/cyan-mandal-67848031b/">share</a>
+</div>
+<div>
+<div class="font-label-sm text-label-sm text-on-surface-variant uppercase">LinkedIn</div>
+<div class="text-on-surface font-bold">cyan mandal</div>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-low p-8 md:p-12 rounded-3xl border border-outline-variant/50 shadow-sm">
+<form class="space-y-6">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="space-y-2">
+<label class="font-bold text-[10px] text-on-surface-variant block uppercase tracking-wider">IDENTIFIER</label>
+<input class="w-full bg-white border border-outline-variant rounded-lg p-4 focus:border-primary focus:ring-0 transition-colors text-on-surface" placeholder="Your Name" type="text"/>
+</div>
+<div class="space-y-2">
+<label class="font-bold text-[10px] text-on-surface-variant block uppercase tracking-wider">ENDPOINT</label>
+<input class="w-full bg-white border border-outline-variant rounded-lg p-4 focus:border-primary focus:ring-0 transition-colors text-on-surface" placeholder="email@company.com" type="email"/>
+</div>
+</div>
+<div class="space-y-2">
+<label class="font-bold text-[10px] text-on-surface-variant block uppercase tracking-wider">PROTOCOL</label>
+<select class="w-full bg-white border border-outline-variant rounded-lg p-4 focus:border-primary focus:ring-0 transition-colors text-on-surface">
+<option>Collaboration Inquiry</option>
+<option>Technical Consultation</option>
+<option>Recruitment</option>
+<option>Other</option>
+</select>
+</div>
+<div class="space-y-2">
+<label class="font-bold text-[10px] text-on-surface-variant block uppercase tracking-wider">PAYLOAD</label>
+<textarea class="w-full bg-white border border-outline-variant rounded-lg p-4 focus:border-primary focus:ring-0 transition-colors text-on-surface" placeholder="Briefly describe the objective..." rows="4"></textarea>
+</div>
+<button class="w-full py-4 bg-primary text-on-primary rounded-lg font-bold text-[12px] tracking-widest hover:opacity-90 transition-all cobalt-glow uppercase" type="submit">TRANSMIT REQUEST</button>
+</form>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="w-full py-12 border-t border-outline-variant bg-surface-container-lowest">
+<div class="flex flex-col md:flex-row justify-between items-center px-container-padding-desktop max-w-[1280px] mx-auto gap-8">
+<div class="font-headline-md text-headline-md font-bold text-on-surface">ML.ARCHITECT</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant text-center md:text-left">
+                © 2024 ML Architect. Built with Deep Tech precision.
+            </p>
+<div class="flex gap-8">
+<a class="text-on-surface-variant hover:text-primary transition-colors font-bold text-[12px]" href="#">GitHub</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-bold text-[12px]" href="#">LinkedIn</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-bold text-[12px]" href="#">Back to Top</a>
+</div>
+</div>
+</footer>
+<script>
+    // Reveal animation
+    const observerOptions = { threshold: 0.1 };
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('opacity-100', 'translate-y-0');
+                entry.target.classList.remove('opacity-0', 'translate-y-8');
+            }
+        });
+    }, observerOptions);
+
+    document.querySelectorAll('section').forEach(section => {
+        section.classList.add('transition-all', 'duration-1000', 'opacity-0', 'translate-y-8');
+        observer.observe(section);
+    });
+</script>
+</body></html>
