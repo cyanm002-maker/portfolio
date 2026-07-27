@@ -4,15 +4,15 @@ const path = require("path");
 
 
 app.get('/', (req, res) => {
-    res.sendFile(path.join(__dirname, 'code.html'));
+    res.sendFile(path.join(__dirname, './frontend/code.html'));
 });
 
 app.get('/code1.html',(req,res)=>{
-    res.sendFile(path.join(__dirname,'code1.html'))
+    res.sendFile(path.join(__dirname,'./frontend/code1.html'))
 });
 
 app.get('/code3.html',(req,res)=>{
-    res.sendFile(path.join(__dirname,'code3.html'))
+    res.sendFile(path.join(__dirname,'./frontend/code3.html'))
 });
 
 app.listen(3000)
